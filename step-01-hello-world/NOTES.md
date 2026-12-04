@@ -37,8 +37,8 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 ## Connected clients
 
-- Claude: (add after testing, with `claude.png`)
-- ChatGPT: (add after testing, with `chatgpt.png`)
+- Claude: added as a custom connector (Customize, Connectors, Add custom connector, no OAuth) on 4 December 2026. The prompt "Use the greet tool to greet Ayesha." loaded `learn-mcp-step-01`, called `greet` with "Ayesha" and returned "Hello, Ayesha! Welcome to Stockroom." See `claude.png`.
+- ChatGPT: added as a custom MCP server (Settings, Plugins, Add custom MCP server, no authentication) on 4 December 2026. The prompt "Use the greet tool to greet Ayesha." called `greet` and returned "Hello, Ayesha! Welcome to Stockroom." See `chatgpt.png`.
 
 ## In my words
 
