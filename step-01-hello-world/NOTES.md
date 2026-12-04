@@ -1,0 +1,52 @@
+# Step 01 notes: Hello World MCP server
+
+**Live MCP URL:** https://learn-mcp-step-01.work-cloudex.workers.dev/mcp
+
+A minimal remote MCP server on Cloudflare Workers with two tools, `greet` and `get_time`, served over Streamable HTTP at `/mcp` with no sign-in yet.
+
+## How it works
+
+- `src/index.ts` creates Cloudflare's stateless `createMcpHandler` (from `agents/mcp/server`) **once**, when the Worker starts.
+- For **every request**, the handler calls `buildServer()`, which builds a fresh `McpServer` (MCP SDK v2, `@modelcontextprotocol/server` 2.4.0) and registers the two tools. Nothing about a request is kept in module scope, so any copy of the Worker can answer any request.
+- `greet` takes a required `name` (1 to 100 characters). `get_time` takes an optional IANA `timezone` and returns a recoverable error (`isError: true`) for an unknown zone instead of throwing.
+- Requests outside `/mcp` get a 404.
+
+## Run, test and deploy
+
+```bash
+cd step-01-hello-world
+npm install
+npm run typecheck   # wrangler types && tsc (TypeScript 7, no emit)
+npm test            # Vitest in the Workers runtime: 5 tests
+npm run dev         # local server at http://localhost:8787/mcp
+npm run deploy      # wrangler deploy, Worker learn-mcp-step-01
+```
+
+Inspect the local or live server with the MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport http --method tools/list
+```
+
+## Test results (4 December 2026)
+
+- Type-check passes.
+- `npm test`: 5 of 5 pass, including 20 concurrent `greet` calls that each return their own name.
+- Local and live server answer `tools/list`, `greet` and `get_time`, for both 2026-07-28 requests and older clients that still send `initialize`.
+- MCP Inspector CLI lists both tools and calls `greet` on the live URL.
+
+## Connected clients
+
+- Claude: (add after testing, with `claude.png`)
+- ChatGPT: (add after testing, with `chatgpt.png`)
+
+## In my words
+
+<!-- Write this yourself: why the McpServer is built inside the factory and not once at module level. -->
+
+## Reflection
+
+<!-- Three lines in your own words. -->
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:
