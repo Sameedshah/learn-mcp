@@ -28,6 +28,6 @@ GitHub Desktop has no official Linux build, so I do my own Git work (commit, tag
 ## Reflection
 
 <!-- Write these three lines yourself, in your own words. -->
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned that 200 is client's request succeeded and the server returned the expected response. 
+- What was hard and how I got past it: Tag mixup was hard. and i learned how it works with commits ID then i made -v2 and -v3 tags. 
+- What I will learn next on my own: How to design a Good Tool

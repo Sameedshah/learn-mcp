@@ -41,12 +41,12 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 - ChatGPT: added as a custom MCP server (Settings, Plugins, Add custom MCP server, no authentication) on 4 December 2026. The prompt "Use the greet tool to greet Ayesha." called `greet` and returned "Hello, Ayesha! Welcome to Stockroom." See `chatgpt.png`.
 
 ## In my words
+The MCP Server is built inside the factory so that each new server's instance has its own independent state, tools, resources and its own request. If it were created once at the Module Level, it could cause transport issues and state conflicts. Using a Factory ensures proper isolation. The test sends 20 greet calls at once, and each one gets its own name back
 
-<!-- Write this yourself: why the McpServer is built inside the factory and not once at module level. -->
 
 ## Reflection
 
 <!-- Three lines in your own words. -->
 - What I learned: MCP is a Model Context Protocol: a Bridge to connect external softwares to Claude or Chatgpt as Tool Calling with Customized read and write access.
-- What was hard and how I got past it: Tag mixup was hard
-- What I will learn next on my own:
+- What was hard and how I got past it: I ran npm test and git restore from wrong folder, got errors and fixed it by learning that commands run from the folder i'm in.
+- What I will learn next on my own: How to design a good Tool
