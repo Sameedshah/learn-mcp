@@ -47,6 +47,6 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 ## Reflection
 
 <!-- Three lines in your own words. -->
-- What I learned:
-- What was hard and how I got past it:
+- What I learned: MCP is a Model Context Protocol: a Bridge to connect external softwares to Claude or Chatgpt as Tool Calling with Customized read and write access.
+- What was hard and how I got past it: Tag mixup was hard
 - What I will learn next on my own:
